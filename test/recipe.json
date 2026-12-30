@@ -1,0 +1,14 @@
+{
+  "id": "r4",
+  "name": "Sample coffee · Flat dripper",
+  "desc": "Three even pours, washed coffee",
+  "dose": 15,
+  "temp": 94,
+  "grind": "22 clicks",
+  "end": 180,
+  "pours": [
+    { "n": "Bloom",       "at": 0,  "flow": 5, "to": 45 },
+    { "n": "Second pour", "at": 40, "flow": 5, "to": 140 },
+    { "n": "Last pour",   "at": 80, "flow": 5, "to": 240 }
+  ]
+}

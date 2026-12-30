@@ -8,4 +8,14 @@ Open the page on an iPhone in [Bluefy](https://apps.apple.com/app/id1492822055),
 - `src/scale.js` is the only part that talks to the scale.
 - `node test/run.cjs` runs the page against a simulated scale (needs Playwright).
 
-Tested with a simulated scale only so far. Font: Hanken Grotesk, SIL Open Font License 1.1.
+Font: Hanken Grotesk, SIL Open Font License 1.1.
+
+## Recipes as JSON
+
+Import them under Recipes, plus button, from a file or pasted text. A list of recipes works too.
+
+- `name` (needed), `desc`, `grind`: text. `id` is optional.
+- `dose` in g, `temp` in °C, `end` in seconds.
+- `pours`, 1 to 8: `n` name, `at` start in seconds, `flow` in g/s, `to` total water on the scale in g (needed, always rising).
+
+See `test/recipe.json` for an example.
