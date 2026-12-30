@@ -350,7 +350,7 @@ function stage(){const r=rec(),m=S.mode,on=S.scale==='on',brew=m==='brew'||m==='
   else if(ph.k==='wait'){const ov=Math.round(b.w-ph.p.to);if(ph.left<=5)says('Get ready.',S.opt.focus?ph.nx.n+' is next.':`Next, pour to ${ph.nx.to} g.`);else says(ov>=4?`${ov} g over.`:'Wait.',S.opt.focus?ph.nx.n+' is next.':`${ov>=4?'Wait, then':'Then'} pour to ${ph.nx.to} g.`);const c=cnt(ph.left);duo(c[0],c[1],null,g(ph.nx.flow),'g/s next',ph.left<=5?'soon':'q')}
   else if(ph.left>0){says('All the water is in.','Let it run through.');const c=cnt(ph.left);duo(c[0],c[1])}
   else{says('Tap Finish','when it has run through.');duo(mmss(-ph.left),'over')}
-  const q=ph.k==='run'?asks(b):null;if(q!=null)says('Is it done?',`Weight dropped at ${mmss(q)}.`);
+  const q=ph.k==='run'?asks(b):null;if(q!=null)says('Is it done?',`Lifted at ${mmss(q)}.`);
   dk=q!=null?`<button class="main r tall two2" data-a="keep">Keep going</button><button class="main go tall two2" data-a="endat">End at ${mmss(q)}</button>`:`<button class="main ${ph.k==='run'?'go tall':'r'}" data-a="finish">${I.tick}Finish</button>`}
  else{const o=S.B.find(x=>x.id===S.last),q=brews().find(x=>x.rid===o.rid&&x!==o),df=q?Math.round(o.time-q.time):null;
   says('Done.',o.water<total(o.plan)-8?'Ended early.':q?(df===0?'Same as last time.':`${Math.abs(df)} s ${df>0?'slower':'faster'} than last time.`):'First time with this one.');hero(mmss(o.time),'');
@@ -457,7 +457,7 @@ const A={
  tare(){const was=S.gross;Scale.tare();S.zero=0;idle.clear();setTimeout(()=>{if(S.mode==='idle'&&Math.abs(S.gross)>1&&Math.abs(S.gross-was)<1)S.zero=S.gross},1200)},find(){Scale.connect()},unlink(){Scale.disconnect();S.zero=0;sheet(null);stage()},link(){copy(location.href,'Address copied, open it in Bluefy')},start:arm,cancel(){S.zero=S.arm?.zero||0;S.mode='idle';S.b=S.arm=null;awake(false);slides();stage()},
  finish(){const run=phase(rec(),S.b).k==='run';finish();toast(run?'Brew ended':'Brew ended early',[['Carry on','undo']])},endat(){const t=asks(S.b);if(t==null)return;finish(t);toast('Brew ended',[['Carry on','undo']])},keep(){S.b.no=S.b.up;stage()},tm(v){S.tm=clamp(Math.round(S.tm)+ +v,5,7200);$('#t-t').textContent=mmss(S.tm)},undo(){if(S.mode!=='done'||!S.keep)return;S.B.shift();S.b=S.keep;S.mode='brew';S.last=null;awake(true);save();$('#toast').innerHTML='';stage()},
  close(){$('#toast').innerHTML='';reset();slides();stage()},
- rate(){S.tt=cur().taste;S.tm=cur().time;sheet('rate')},taste(){const x=cur();x.taste=S.tt;x.time=S.tm;x.grind=$('#t-g').value.trim();x.dose=parseFloat($('#t-d').value.replace(',','.'))||x.dose;x.note=$('#t-n').value.trim();sheet(null);page();stage();toast('Saved in Brews')},
+ rate(){$('#toast').innerHTML='';S.tt=cur().taste;S.tm=cur().time;sheet('rate')},taste(){const x=cur();x.taste=S.tt;x.time=S.tm;x.grind=$('#t-g').value.trim();x.dose=parseFloat($('#t-d').value.replace(',','.'))||x.dose;x.note=$('#t-n').value.trim();sheet(null);page();stage();toast('Saved in Brews')},
  brew(id){S.cmp=null;S.ser='w';sheet(null);go('brew',id)},ser(k){S.ser=k;page()},cmp(id){S.cmp=S.cmp===id?null:id;page()},
  del(){const id=S.pg.id;S.B=S.B.filter(b=>b.id!==id);sheet(null);if(S.last===id)reset();go('brews')},
  copy(){const x=cur(),txt=JSON.stringify({recipe:x.name,coffee_g:x.dose,temp_c:x.plan.temp,water_g:Math.round(x.water),time:mmss(x.time),grind:x.grind,taste:words(x.taste),notes:x.note,plan:x.plan.pours,log_t_g_gps:x.log.filter((_,i)=>i%4===0)});copy(txt,'Copied, paste it into Claude')},
