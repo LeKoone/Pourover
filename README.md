@@ -6,6 +6,7 @@ Open the page on an iPhone in [Bluefy](https://apps.apple.com/app/id1492822055),
 
 - `index.html` is the finished page, built by `python3 build.py` from `src/`.
 - `src/scale.js` is the only part that talks to the scale.
+- `node test/weight.cjs` checks the water amount while things are put on and taken off.
 - `node test/run.cjs` runs the page against a simulated scale (needs Playwright).
 
 Font: Hanken Grotesk, SIL Open Font License 1.1.

@@ -1,4 +1,4 @@
-/* What the weight means: from raw grams to water poured, flow, lifted dripper. No screen and no Bluetooth in here. */
+/* What the weight means: from raw grams to water poured, flow, things put on or taken off. No screen and no Bluetooth in here. */
 window.Brew=(()=>{
  const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
  /* slope of the last second, in g/s */
@@ -22,16 +22,23 @@ window.Brew=(()=>{
    if(w>=2&&this.tr.flow>.8){let i=h.length-1;while(i>0&&h[i].w>.4)i--;if(t-h[i].t>=600)return h[i].t}
    return null}
  }
+ /* While brewing only water counts. Water changes the weight gently. A jump is something put on or taken off
+    (a Melodrip, the dripper, the server for a swirl): the water stays as it was and the zero point moves. Nothing here ever ends a brew. */
  class Run{
-  constructor(t0,zero){Object.assign(this,{t0,zero,t:0,w:0,m:0,hit:-1,log:[],tr:new Track,up:null,peak:0,flag:'',seen:t0})}
+  constructor(t0,zero){Object.assign(this,{t0,zero,t:0,w:0,m:0,hit:-1,log:[],tr:new Track,q:[],p:[],zs:[zero],d:null,up:null,flag:'',seen:t0})}
   tick(t){this.t=(t-this.t0)/1000}
-  /* returns 'lifted' once the dripper has been off for three seconds */
   add(t,raw){
-   this.tick(t);if(t-this.seen>1500)this.tr.clear();this.seen=t;const w=this.tr.add(t,raw-this.zero);
-   if(this.up==null&&w<this.w-25)this.up=t;else if(this.up!=null&&w>this.w-15){this.up=null;this.hold=false;this.tr.clear()}
-   if(this.up!=null){this.m=0;if(t-this.up>=3000&&!this.hold)return'lifted'}else{this.w=Math.max(0,w);this.m=Math.min(30,Math.max(0,this.tr.flow))}
-   if(this.t>=this.log.length*.5&&(!this.log.length||this.t-this.log.at(-1)[0]>=.45))this.log.push([+this.t.toFixed(2),+this.w.toFixed(1),+this.m.toFixed(2)]);
-   return''}
+   this.tick(t);const gap=t-this.seen>1500;this.seen=t;if(gap){this.tr.clear();this.q=[];this.p=[];if(this.d)this.d.ok=null}
+   const v=this.tr.add(t,raw),q=this.q;q.push({t,v});while(t-q[0].t>420)q.shift();
+   const dv=v-q[0].v,back=gap&&v-this.zero<this.w-5;
+   if(dv>10||dv<-4||back){if(!this.d){const p=this.p.find(e=>t-e.t<=600);if(p)this.hit=p.hit;this.d={t,w:p?p.w+p.m*(t-p.t)/1000:this.w,m:p?p.m:0}}this.d.ok=null}
+   else if(this.d){const d=this.d,ok=d.ok??={t,v};
+    if(t-ok.t>=600){const f=(v-ok.v)/(t-ok.t)*1000;if(d.m>1&&f>1&&ok.t-d.t<3000)d.w+=(d.m+f)/2*(ok.t-d.t)/1000; // the pour went on meanwhile
+     let z=this.zs.find(z=>Math.abs(ok.v-z-d.w)<3);if(z==null)this.zs.push(z=ok.v-d.w);
+     if(this.zero-z>25)this.up=d.t;else if(z-this.zero>25)this.up=null;
+     this.zero=z;this.d=null;this.tr.clear();this.tr.add(t,raw);this.p=[]}}
+   if(this.d){this.w=this.d.w;this.m=0}else{this.w=Math.max(0,v-this.zero);this.m=Math.min(30,Math.max(0,this.tr.flow));this.p.push({t,w:this.w,m:this.m,hit:this.hit});while(t-this.p[0].t>1200)this.p.shift()}
+   if(this.t>=this.log.length*.5&&(!this.log.length||this.t-this.log.at(-1)[0]>=.45))this.log.push([+this.t.toFixed(2),+this.w.toFixed(1),+this.m.toFixed(2)])}
  }
  return{Track,Arm,Run};
 })();
