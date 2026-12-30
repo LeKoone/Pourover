@@ -89,8 +89,7 @@ button.row>span:last-child{flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 #sheet .cap.bad{color:var(--T);margin-top:10px;text-align:left}#sheet .cap.bad:empty{display:none}
 .inc{padding:4px 0 14px}.inc+.inc{border-top:1px solid var(--line);padding-top:16px}.inc b{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}.inc p{font-size:15px;color:var(--mut);margin-top:4px}.inc ul{list-style:none;margin:12px 0 0;padding:0}.inc li{display:grid;grid-template-columns:1fr 44px 76px 64px;gap:4px;min-height:36px;align-items:center;font-size:15px;border-top:1px solid var(--line)}.inc li span{overflow-wrap:anywhere}.inc li i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}#sheet .inc .chg{color:var(--ink);margin-top:10px}
-#dk .tall{height:clamp(62px,13.5vh,92px);border-radius:46px;font-size:24px}#dk .tall svg{scale:1.25}
-#dk .two2{font-size:19px;font-variant-numeric:tabular-nums}
+#dk .two2{font-size:18px;font-variant-numeric:tabular-nums}
 </style></head><body>
 <div id="app"><div id="phone">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wa)"/><stop offset="1" style="stop-color:var(--wa);stop-opacity:.6"/></linearGradient></defs></svg>
@@ -351,7 +350,7 @@ function stage(){const r=rec(),m=S.mode,on=S.scale==='on',brew=m==='brew'||m==='
   else if(ph.left>0){says('All the water is in.','Let it run through.');const c=cnt(ph.left);duo(c[0],c[1])}
   else{says('Tap Finish','when it has run through.');duo(mmss(-ph.left),'over')}
   const q=ph.k==='run'?asks(b):null;if(q!=null)says('Is it done?',`Lifted at ${mmss(q)}.`);
-  dk=q!=null?`<button class="main r tall two2" data-a="keep">Keep going</button><button class="main go tall two2" data-a="endat">End at ${mmss(q)}</button>`:`<button class="main ${ph.k==='run'?'go tall':'r'}" data-a="finish">${I.tick}Finish</button>`}
+  dk=q!=null?`<button class="main r two2" data-a="keep">Keep going</button><button class="main go two2" data-a="endat">End at ${mmss(q)}</button>`:`<button class="main ${ph.k==='run'?'go':'r'}" data-a="finish">${I.tick}Finish</button>`}
  else{const o=S.B.find(x=>x.id===S.last),q=brews().find(x=>x.rid===o.rid&&x!==o),df=q?Math.round(o.time-q.time):null;
   says('Done.',o.water<total(o.plan)-8?'Ended early.':q?(df===0?'Same as last time.':`${Math.abs(df)} s ${df>0?'slower':'faster'} than last time.`):'First time with this one.');hero(mmss(o.time),'');
   dk=`<button class="main go" data-a="rate">${I.star}${o.taste?'Edit taste':'Rate it'}</button><button class="r" data-a="close" aria-label="Done">${I.tick}</button>`}

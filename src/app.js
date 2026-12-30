@@ -111,7 +111,7 @@ function stage(){const r=rec(),m=S.mode,on=S.scale==='on',brew=m==='brew'||m==='
   else if(ph.left>0){says('All the water is in.','Let it run through.');const c=cnt(ph.left);duo(c[0],c[1])}
   else{says('Tap Finish','when it has run through.');duo(mmss(-ph.left),'over')}
   const q=ph.k==='run'?asks(b):null;if(q!=null)says('Is it done?',`Lifted at ${mmss(q)}.`);
-  dk=q!=null?`<button class="main r tall two2" data-a="keep">Keep going</button><button class="main go tall two2" data-a="endat">End at ${mmss(q)}</button>`:`<button class="main ${ph.k==='run'?'go tall':'r'}" data-a="finish">${I.tick}Finish</button>`}
+  dk=q!=null?`<button class="main r two2" data-a="keep">Keep going</button><button class="main go two2" data-a="endat">End at ${mmss(q)}</button>`:`<button class="main ${ph.k==='run'?'go':'r'}" data-a="finish">${I.tick}Finish</button>`}
  else{const o=S.B.find(x=>x.id===S.last),q=brews().find(x=>x.rid===o.rid&&x!==o),df=q?Math.round(o.time-q.time):null;
   says('Done.',o.water<total(o.plan)-8?'Ended early.':q?(df===0?'Same as last time.':`${Math.abs(df)} s ${df>0?'slower':'faster'} than last time.`):'First time with this one.');hero(mmss(o.time),'');
   dk=`<button class="main go" data-a="rate">${I.star}${o.taste?'Edit taste':'Rate it'}</button><button class="r" data-a="close" aria-label="Done">${I.tick}</button>`}
