@@ -9,6 +9,10 @@ Open the page on an iPhone in [Bluefy](https://apps.apple.com/app/id1492822055),
 - `node test/weight.cjs` checks the water amount while things are put on and taken off.
 - `node test/run.cjs` runs the page against a simulated scale (needs Playwright).
 
+## Backup
+
+Settings, Back up and restore: one JSON file with all recipes and brews. Opening it adds what is missing or replaces everything.
+
 Font: Hanken Grotesk, SIL Open Font License 1.1.
 
 ## Recipes as JSON
