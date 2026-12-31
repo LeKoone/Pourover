@@ -4,7 +4,7 @@
   "desc": "Three even pours, washed coffee",
   "dose": 15,
   "temp": 94,
-  "grind": "22 clicks",
+  "grind": "44 Red Clix",
   "end": 180,
   "pours": [
     { "n": "Bloom",       "at": 0,  "flow": 5, "to": 45 },

@@ -17,9 +17,10 @@ Font: Hanken Grotesk, SIL Open Font License 1.1.
 
 ## Recipes as JSON
 
-Import them under Recipes, plus button, from a file or pasted text. A list of recipes works too.
+Import them under Recipes, New, from a file or pasted text. A list of recipes works too.
 
-- `name` (needed), `desc`, `grind`: text. `id` is optional.
+- `name` (needed), `desc`: text. `id` is optional.
+- `grind`: text such as `44 Red Clix` (Comandante C40 with Red Clix, whole clicks) or `S64 3.6` (Timemore S64), or a list with one for each grinder. Anything else is kept as plain text. Nothing is converted between grinders.
 - `dripper` (optional): `V60` counts the brew time until the dripper is lifted, `Orea Z1` and anything else until Finish is tapped. Without it, the page looks for V60 or Orea in the name and description.
 - `dose` in g, `temp` in °C, `end` in seconds.
 - `pours`, 1 to 8: `n` name, `at` start in seconds, `flow` in g/s, `to` total water on the scale in g (needed, always rising).
